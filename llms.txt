@@ -31,6 +31,8 @@ NJ Developments LLC builds fast, conversion-focused websites and layers AI autom
 
 - [Home](https://nj-developments.com/): Overview and primary CTAs.
 - [Services](https://nj-developments.com/services): Full service catalog with descriptions.
+- [AI automation in Glastonbury](https://nj-developments.com/ai-automation-glastonbury-ct): Call intake, lead follow-up, and review requests.
+- [Custom software in Glastonbury](https://nj-developments.com/custom-software-development-glastonbury-ct): Portals, internal tools, and Connecticut membership platform work.
 - [Portfolio](https://nj-developments.com/portfolio): Past client work.
 - [About](https://nj-developments.com/about): Team and company background.
 - [Project Inquiry](https://nj-developments.com/book): Submit project details, then optionally book a Project Strategy Call.
@@ -45,7 +47,7 @@ All 8 Connecticut counties: Fairfield, Hartford, Litchfield, Middlesex, New Have
 
 ## Team
 
-Small founder-led team based in Connecticut. Founder: Jamiah Bartlett.
+Glastonbury, Connecticut. Founded by Jamiah Bartlett, Javier Flores, and Nolan Krieger.
 
 ## Contact
 
