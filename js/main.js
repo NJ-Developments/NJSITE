@@ -427,10 +427,14 @@ function initLogoCarousel(wrapper, toggle) {
   wrapper.addEventListener('focusin', e => {
     focused = true;
     const link = e.target.closest('a');
-    if (!link) return;
+    if (!link || link.hasAttribute('data-clone') || !link.matches(':focus-visible')) return;
+    velocity = 0;
+    wrapper.scrollLeft = 0;
     const left = link.offsetLeft - offset;
     if (left < 0 || left + link.offsetWidth > wrapper.clientWidth) {
-      offset = link.offsetLeft - (wrapper.clientWidth - link.offsetWidth) / 2;
+      // Keep the original link visible when centering near the start of the loop.
+      offset = Math.max(0, link.offsetLeft - (wrapper.clientWidth - link.offsetWidth) / 2);
+      render();
     }
   });
   wrapper.addEventListener('focusout', () => { focused = false; });
