@@ -592,7 +592,8 @@ function initPlatform(root) {
   narrow.addEventListener('change', setOrientation);
 
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
+    new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
       const next = entry.isIntersecting && entry.intersectionRatio >= 0.35;
       if (next === inView) return;
       if (!next && timer) remaining = Math.max(0, remaining - (performance.now() - startedAt));
