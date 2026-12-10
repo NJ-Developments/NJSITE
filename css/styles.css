@@ -4130,6 +4130,8 @@ body { opacity: 1; transition: none; }
 .platform-links { display: flex; flex-wrap: wrap; gap: 12px; }
 
 .platform-caption { display: none; margin: 14px 0 0; font-size: 1rem; line-height: 1.55; color: var(--gray-700); min-height: 3.1em; }
+.platform.is-offscreen .pv-typing i { animation-play-state: paused; }
+.pv:focus-visible { outline: 3px solid var(--teal); outline-offset: -3px; }
 @media (prefers-reduced-motion: reduce) {
   .pv.is-active, .pv.is-active *, .pv-typing i { animation: none !important; }
 }
