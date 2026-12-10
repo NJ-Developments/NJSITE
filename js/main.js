@@ -298,6 +298,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const marquee = document.getElementById('clientsWrapper');
   if (marquee) initLogoCarousel(marquee, document.querySelector('.marquee-toggle'));
 
+  // --- Software showcase: tabs that advance on their own until someone picks one ---
+  const platform = document.querySelector('[data-platform]');
+  if (platform) initPlatform(platform);
+
 });
 
 function initLogoCarousel(wrapper, toggle) {
@@ -470,4 +474,121 @@ function initLogoCarousel(wrapper, toggle) {
 
   build();
   requestAnimationFrame(tick);
+}
+
+function initPlatform(root) {
+  const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+  const url = root.querySelector('.platform-url');
+  const caption = root.querySelector('.platform-caption');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const DURATION = 6000;
+  let index = 0, timer = null, remaining = DURATION, startedAt = 0;
+  let stopped = reduceMotion.matches, inView = false, held = false;
+
+  root.style.setProperty('--pt-dur', DURATION + 'ms');
+
+  function panelFor(tab) { return document.getElementById(tab.getAttribute('aria-controls')); }
+
+  function select(i, focus) {
+    const prev = tabs[index];
+    index = (i + tabs.length) % tabs.length;
+    const tab = tabs[index];
+    if (prev !== tab) {
+      prev.setAttribute('aria-selected', 'false');
+      prev.tabIndex = -1;
+      const old = panelFor(prev);
+      old.hidden = true;
+      old.classList.remove('is-active');
+    }
+    tab.setAttribute('aria-selected', 'true');
+    tab.tabIndex = 0;
+    const panel = panelFor(tab);
+    panel.hidden = false;
+    panel.classList.remove('is-active');
+    void panel.offsetWidth;
+    panel.classList.add('is-active');
+    countUp(panel);
+    url.textContent = tab.dataset.url;
+    caption.textContent = tab.querySelector('.pt-desc').textContent;
+    if (focus) tab.focus();
+    const strip = tab.parentElement;
+    if (strip.scrollWidth > strip.clientWidth) {
+      const pad = parseFloat(getComputedStyle(strip).paddingLeft) || 0;
+      const left = strip.scrollLeft + tab.getBoundingClientRect().left - strip.getBoundingClientRect().left - pad;
+      strip.scrollTo({ left, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }
+    remaining = DURATION;
+    restartBar();
+    schedule();
+  }
+
+  function countUp(panel) {
+    panel.querySelectorAll('[data-count]').forEach(el => {
+      const end = Number(el.dataset.count);
+      if (reduceMotion.matches || end < 10) { el.textContent = end; return; }
+      const from = Math.round(end * 0.6), t0 = performance.now(), dur = 1200;
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / dur);
+        el.textContent = Math.round(from + (end - from) * (1 - Math.pow(1 - k, 3)));
+        if (k < 1 && panel.classList.contains('is-active')) requestAnimationFrame(step);
+        else el.textContent = end;
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  function restartBar() {
+    const bar = tabs[index].querySelector('.pt-bar i');
+    bar.style.animation = 'none';
+    void bar.offsetWidth;
+    bar.style.animation = '';
+  }
+
+  function running() { return !stopped && inView && !held && !document.hidden; }
+
+  function schedule() {
+    clearTimeout(timer);
+    timer = null;
+    root.classList.toggle('is-playing', !stopped);
+    root.classList.toggle('is-held', !running());
+    if (!running()) return;
+    startedAt = performance.now();
+    timer = setTimeout(() => select(index + 1, false), remaining);
+  }
+
+  function pause() {
+    if (timer) remaining = Math.max(0, remaining - (performance.now() - startedAt));
+    schedule();
+  }
+
+  function stop() {
+    stopped = true;
+    schedule();
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => { stop(); select(i, false); });
+    tab.addEventListener('keydown', (e) => {
+      const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+      if (e.key in keys) { e.preventDefault(); stop(); select(index + keys[e.key], true); }
+      else if (e.key === 'Home') { e.preventDefault(); stop(); select(0, true); }
+      else if (e.key === 'End') { e.preventDefault(); stop(); select(tabs.length - 1, true); }
+    });
+  });
+
+  root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { held = true; pause(); } });
+  root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { held = false; schedule(); } });
+  root.addEventListener('focusin', () => { held = true; pause(); });
+  root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget)) { held = false; schedule(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else schedule(); });
+  reduceMotion.addEventListener('change', () => { if (reduceMotion.matches) stop(); });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView) schedule(); else pause();
+    }, { threshold: 0.35 }).observe(root);
+  }
+
+  select(0, false);
 }
