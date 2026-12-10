@@ -593,9 +593,12 @@ function initPlatform(root) {
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      if (inView) schedule(); else pause();
-    }, { threshold: 0.35 }).observe(root);
+      const next = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+      if (next === inView) return;
+      if (!next && timer) remaining = Math.max(0, remaining - (performance.now() - startedAt));
+      inView = next;
+      schedule();
+    }, { threshold: [0, 0.35] }).observe(root);
   } else {
     inView = true;
   }
