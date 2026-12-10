@@ -11,7 +11,7 @@ NJ Developments LLC builds fast, conversion-focused websites and layers AI autom
 - **Review Automation**: Automatic post-job Google review requests.
 - **Lead Follow-Up**: Automated SMS follow-ups so no inquiry slips.
 - **Google & Local SEO**: Google Business Profile, local rankings, monthly reporting.
-- **Custom Portals & Internal Tools**: Dashboards, client portals, job tracking.
+- **Custom Software & Platforms**: Member portals, CRMs, event check-in, internal tools and dashboards. We built and keep improving the platform the Connecticut Business Networking Association runs on: website, member portal, chapters, events with QR check-in, live meeting screens, a sales CRM on the same login, and an AI assistant on the site.
 - **Marketing & Ads**: Google Ads and social advertising.
 - **Ongoing Support**: Hosting, updates, monthly performance check-ins.
 

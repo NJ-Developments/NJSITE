@@ -298,6 +298,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const marquee = document.getElementById('clientsWrapper');
   if (marquee) initLogoCarousel(marquee, document.querySelector('.marquee-toggle'));
 
+  // --- Software showcase: tabs that advance on their own until someone picks one ---
+  const platform = document.querySelector('[data-platform]');
+  if (platform) initPlatform(platform);
+
 });
 
 function initLogoCarousel(wrapper, toggle) {
@@ -470,4 +474,136 @@ function initLogoCarousel(wrapper, toggle) {
 
   build();
   requestAnimationFrame(tick);
+}
+
+function initPlatform(root) {
+  const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+  const list = root.querySelector('[role="tablist"]');
+  const panelFor = (tab) => document.getElementById(tab.getAttribute('aria-controls'));
+  if (!tabs.length || !list || tabs.some(t => !panelFor(t))) return;
+  const url = root.querySelector('.platform-url');
+  const caption = root.querySelector('.platform-caption');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = window.matchMedia('(max-width: 900px)');
+  const DURATION = 6000;
+  let index = 0, timer = null, remaining = DURATION, startedAt = 0, counting = 0;
+  let stopped = reduceMotion.matches, inView = false, hovering = false, focused = false;
+
+  root.style.setProperty('--pt-dur', DURATION + 'ms');
+
+  function setOrientation() { list.setAttribute('aria-orientation', narrow.matches ? 'horizontal' : 'vertical'); }
+
+  function select(i, focus) {
+    const prev = tabs[index];
+    index = (i + tabs.length) % tabs.length;
+    const tab = tabs[index];
+    if (prev !== tab) {
+      prev.setAttribute('aria-selected', 'false');
+      prev.tabIndex = -1;
+      const old = panelFor(prev);
+      old.hidden = true;
+      old.classList.remove('is-active');
+    }
+    tab.setAttribute('aria-selected', 'true');
+    tab.tabIndex = 0;
+    const panel = panelFor(tab);
+    panel.hidden = false;
+    panel.classList.remove('is-active');
+    void panel.offsetWidth;
+    panel.classList.add('is-active');
+    countUp(panel);
+    const desc = tab.querySelector('.pt-desc');
+    if (url && tab.dataset.url) url.textContent = tab.dataset.url;
+    if (caption && desc) caption.textContent = desc.textContent;
+    if (focus) tab.focus();
+    if (list.scrollWidth > list.clientWidth) {
+      const pad = parseFloat(getComputedStyle(list).paddingLeft) || 0;
+      const left = list.scrollLeft + tab.getBoundingClientRect().left - list.getBoundingClientRect().left - pad;
+      list.scrollTo({ left, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }
+    remaining = DURATION;
+    restartBar();
+    schedule();
+  }
+
+  function countUp(panel) {
+    const run = ++counting;
+    panel.querySelectorAll('[data-count]').forEach(el => {
+      const end = Number(el.dataset.count);
+      if (reduceMotion.matches || end < 10) { el.textContent = end; return; }
+      const from = Math.round(end * 0.6), t0 = performance.now(), dur = 1200;
+      const step = (now) => {
+        if (run !== counting || !inView) { el.textContent = end; return; }
+        const k = Math.min(1, (now - t0) / dur);
+        el.textContent = Math.round(from + (end - from) * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  function restartBar() {
+    const bar = tabs[index].querySelector('.pt-bar i');
+    if (!bar) return;
+    bar.style.animation = 'none';
+    void bar.offsetWidth;
+    bar.style.animation = '';
+  }
+
+  function running() { return !stopped && inView && !hovering && !focused && !document.hidden; }
+
+  function schedule() {
+    clearTimeout(timer);
+    timer = null;
+    root.classList.toggle('is-playing', !stopped);
+    root.classList.toggle('is-held', !running());
+    root.classList.toggle('is-offscreen', !inView);
+    if (!running()) return;
+    startedAt = performance.now();
+    timer = setTimeout(() => select(index + 1, false), remaining);
+  }
+
+  function pause() {
+    if (timer) remaining = Math.max(0, remaining - (performance.now() - startedAt));
+    schedule();
+  }
+
+  function stop() {
+    stopped = true;
+    schedule();
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => { stop(); select(i, false); });
+    tab.addEventListener('keydown', (e) => {
+      const keys = narrow.matches ? { ArrowRight: 1, ArrowLeft: -1 } : { ArrowDown: 1, ArrowUp: -1, ArrowRight: 1, ArrowLeft: -1 };
+      if (e.key in keys) { e.preventDefault(); stop(); select(index + keys[e.key], true); }
+      else if (e.key === 'Home') { e.preventDefault(); stop(); select(0, true); }
+      else if (e.key === 'End') { e.preventDefault(); stop(); select(tabs.length - 1, true); }
+    });
+  });
+
+  root.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; pause(); } });
+  root.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hovering = false; schedule(); } });
+  root.addEventListener('focusin', () => { focused = true; pause(); });
+  root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget)) { focused = false; schedule(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); else schedule(); });
+  reduceMotion.addEventListener('change', () => { if (reduceMotion.matches) { counting++; stop(); } });
+  narrow.addEventListener('change', setOrientation);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      const next = entry.isIntersecting && entry.intersectionRatio >= 0.35;
+      if (next === inView) return;
+      if (!next && timer) remaining = Math.max(0, remaining - (performance.now() - startedAt));
+      inView = next;
+      schedule();
+    }, { threshold: [0, 0.35] }).observe(root);
+  } else {
+    inView = true;
+  }
+
+  setOrientation();
+  select(0, false);
 }

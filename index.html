@@ -51,7 +51,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="preload" href="images/njdev-logo.svg" as="image" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=nj250">
+  <link rel="stylesheet" href="css/styles.css?v=nj1262">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -342,6 +342,156 @@
       </div>
       <div class="section-more fade-in">
         <a href="portfolio.html" class="btn btn-outline">See all our work &#8594;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Software and AI: the CBNA platform -->
+  <section class="section platform-section" id="software">
+    <div class="container">
+      <div class="section-header platform-head fade-in">
+        <span class="platform-eyebrow">Software and AI</span>
+        <h2>Some clients outgrow a website. <span class="accent">So we build the software.</span></h2>
+        <p>The Connecticut Business Networking Association runs its chapters, events and sales on a platform we built, with an AI assistant on top. We ship new features for it every week.</p>
+      </div>
+
+      <div class="platform fade-in" data-platform>
+        <div class="platform-tabs" role="tablist" aria-label="Parts of the CBNA platform" aria-orientation="vertical">
+          <button type="button" role="tab" id="pt-join" aria-controls="pp-join" aria-selected="true" data-url="thecbna.org/join">
+            <span class="pt-title">Join online</span>
+            <span class="pt-desc">Visitors find a chapter near them, see which industry seats are open, and pay to join.</span>
+            <span class="pt-bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button type="button" role="tab" id="pt-portal" aria-controls="pp-portal" aria-selected="false" tabindex="-1" data-url="thecbna.org/dashboard">
+            <span class="pt-title">Member portal</span>
+            <span class="pt-desc">Members sign in, accept the member agreement, run their own directory listing and track referrals.</span>
+            <span class="pt-bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button type="button" role="tab" id="pt-events" aria-controls="pp-events" aria-selected="false" tabindex="-1" data-url="thecbna.org/events">
+            <span class="pt-title">Events and check-in</span>
+            <span class="pt-desc">Tickets and payments online, then a QR scan at the door checks people in.</span>
+            <span class="pt-bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button type="button" role="tab" id="pt-room" aria-controls="pp-room" aria-selected="false" tabindex="-1" data-url="Big screen, live">
+            <span class="pt-title">Screens in the room</span>
+            <span class="pt-desc">The big screen at every meeting fills in as people walk through the door.</span>
+            <span class="pt-bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button type="button" role="tab" id="pt-crm" aria-controls="pp-crm" aria-selected="false" tabindex="-1" data-url="cbna-sales.web.app">
+            <span class="pt-title">Sales CRM</span>
+            <span class="pt-desc">Their sales team works every lead in a CRM we built, on the same login as the website.</span>
+            <span class="pt-bar" aria-hidden="true"><i></i></span>
+          </button>
+          <button type="button" role="tab" id="pt-ai" aria-controls="pp-ai" aria-selected="false" tabindex="-1" data-url="thecbna.org">
+            <span class="pt-title">AI assistant</span>
+            <span class="pt-desc">Answers visitor and member questions on the site, day or night, from CBNA&rsquo;s own information.</span>
+            <span class="pt-bar" aria-hidden="true"><i></i></span>
+          </button>
+        </div>
+
+        <div class="platform-stage">
+          <div class="browser-frame platform-frame">
+            <span class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span class="platform-url">thecbna.org/join</span></span>
+            <div class="platform-panels">
+
+              <div class="pv pv-join is-active" role="tabpanel" id="pp-join" aria-labelledby="pt-join" tabindex="0">
+                <div class="pv-head"><span class="pv-kicker">Become a member</span><strong>Find your chapter</strong></div>
+                <div class="pv-fields">
+                  <div class="pv-field"><small>Your industry</small><span>Landscaping</span></div>
+                  <div class="pv-field"><small>Near</small><span>Hartford County</span></div>
+                </div>
+                <ul class="pv-chapters">
+                  <li class="is-pick"><b>Farmington CT</b><small>Wednesdays, 9:00 AM</small><em>Seat open</em></li>
+                  <li><b>Bristol CT</b><small>Tuesdays, 7:00 AM</small><em>Seat open</em></li>
+                  <li><b>Hartford CT</b><small>Thursdays, 6:00 PM</small><em class="is-taken">Seat taken</em></li>
+                </ul>
+                <span class="pv-btn">Continue to payment</span>
+              </div>
+
+              <div class="pv pv-portal" role="tabpanel" id="pp-portal" aria-labelledby="pt-portal" tabindex="0" hidden>
+                <div class="pv-portal-side">
+                  <span class="pv-avatar">JM</span>
+                  <b>Jordan M.</b>
+                  <small>Landscaping, Farmington CT</small>
+                  <span class="pv-chip pv-chip-ok">Agreement accepted</span>
+                  <ul class="pv-nav"><li class="is-on">Dashboard</li><li>My listing</li><li>My pipeline</li><li>Events</li></ul>
+                </div>
+                <div class="pv-portal-main">
+                  <div class="pv-stats">
+                    <div><strong data-count="7">7</strong><small>Referrals given</small></div>
+                    <div><strong data-count="4">4</strong><small>Referrals received</small></div>
+                    <div><strong data-count="3">3</strong><small>1-on-1s this month</small></div>
+                  </div>
+                  <div class="pv-card">
+                    <small>Next chapter meeting</small>
+                    <b>Wednesday, 9:00 AM</b>
+                    <span>You are presenting. Two guests invited.</span>
+                  </div>
+                  <ul class="pv-feed">
+                    <li><span class="pv-dot">RK</span><div><b>Ray K. sent you a referral</b><small>Patio and walkway quote, Avon</small></div></li>
+                    <li><span class="pv-dot">DM</span><div><b>You referred Dana M.</b><small>Closed, kitchen remodel</small></div></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="pv pv-events" role="tabpanel" id="pp-events" aria-labelledby="pt-events" tabindex="0" hidden>
+                <div class="pv-bar"><div><span class="pv-kicker">Door check-in</span><b>Holiday mixer</b></div><span class="pv-pill"><strong data-count="25">25</strong> checked in</span></div>
+                <div class="pv-ticket">
+                  <small>Your ticket</small>
+                  <b>General admission</b>
+                  <span>Paid online</span>
+                  <svg class="pv-qr" viewBox="0 0 21 21" aria-hidden="true"><path d="M0 0h7v7H0zM2 2v3h3V2zM14 0h7v7h-7zm2 2v3h3V2zM0 14h7v7H0zm2 2v3h3v-3zM9 0h2v2H9zm2 2h2v3h-2zM8 4h2v2H8zm1 4h3v2H9zm-1 3h2v2H8zm4-1h2v3h-2zm3-2h2v2h-2zm3 1h3v2h-3zM8 15h2v2H8zm3-1h3v2h-3zm4 1h2v3h-2zm-6 4h3v2H9zm6 0h2v2h-2zm3-4h3v2h-3zm1 3h2v3h-2zM0 9h2v2H0zm3-1h3v2H3zm11 4h2v2h-2z"/></svg>
+                </div>
+                <ul class="pv-door">
+                  <li class="is-new"><span class="pv-dot">AL</span><b>Alicia L.</b><em>Checked in</em></li>
+                  <li><span class="pv-dot">RK</span><b>Ray K.</b><em>Checked in</em></li>
+                  <li><span class="pv-dot">DM</span><b>Dana M.</b><em>Checked in</em></li>
+                  <li><span class="pv-dot pv-dot-guest">TS</span><b>Tom S.</b><em class="is-guest">Guest of Ray</em></li>
+                </ul>
+              </div>
+
+              <div class="pv pv-room" role="tabpanel" id="pp-room" aria-labelledby="pt-room" tabindex="0" hidden>
+                <div class="pv-slide">
+                  <small>Welcome to the holiday mixer</small>
+                  <div class="pv-count"><strong data-count="25">25</strong><span>checked in</span></div>
+                  <div class="pv-faces" aria-hidden="true"><i>AL</i><i>RK</i><i>DM</i><i>TS</i><i>JM</i><i>PB</i><i>CE</i><i>NW</i></div>
+                </div>
+              </div>
+
+              <div class="pv pv-crm" role="tabpanel" id="pp-crm" aria-labelledby="pt-crm" tabindex="0" hidden>
+                <div class="pv-bar"><div><span class="pv-kicker">Sales pipeline</span><b>All chapters</b></div><span class="pv-btn pv-btn-sm">Add lead</span></div>
+                <div class="pv-col"><small>New lead <i>3</i></small><div class="pv-lead"><b>Oak Street Dental</b><span>Asked about Bristol</span></div><div class="pv-lead"><b>Rivera Roofing</b><span>Called back today</span></div><div class="pv-lead"><b>Northend Bakery</b><span>From the website</span></div></div>
+                <div class="pv-col"><small>Visiting <i>2</i></small><div class="pv-lead pv-lead-move"><b>Shore Line Insurance</b><span>Guest on Wednesday</span></div><div class="pv-lead"><b>Pine Hill Realty</b><span>Visit booked</span></div></div>
+                <div class="pv-col"><small>Joined <i>9</i></small><div class="pv-lead pv-lead-won"><b>Greenway Landscaping</b><span>Paid, Farmington seat</span></div><div class="pv-lead"><b>Atlas Accounting</b><span>Paid, Bristol seat</span></div></div>
+              </div>
+
+              <div class="pv pv-ai" role="tabpanel" id="pp-ai" aria-labelledby="pt-ai" tabindex="0" hidden>
+                <div class="pv-ai-head"><span class="pv-dot pv-dot-ai">AI</span><div><b>CBNA Assistant</b><small>Answers from CBNA&rsquo;s own information</small></div></div>
+                <div class="pv-msg pv-msg-me">Can I visit a meeting before I join?</div>
+                <div class="pv-msg pv-msg-ai">Yes. Pick the chapter closest to you and request a visit. The chapter president will reach out with the next meeting time.</div>
+                <div class="pv-msg pv-msg-me">Is there one near Farmington?</div>
+                <div class="pv-msg pv-msg-ai pv-typing"><i></i><i></i><i></i></div>
+              </div>
+
+            </div>
+          </div>
+          <p class="platform-caption">Visitors find a chapter near them, see which industry seats are open, and pay to join.</p>
+          <p class="platform-note">Simplified views of the real screens. Member names are examples.</p>
+        </div>
+      </div>
+
+      <div class="platform-facts fade-in">
+        <div><strong>1 login</strong><span>for the website, the member portal and the sales CRM</span></div>
+        <div><strong>230+</strong><span>member businesses with their own page in the directory it runs</span></div>
+        <div><strong>Every week</strong><span>new features go live, built from their requests</span></div>
+      </div>
+
+      <div class="platform-more fade-in">
+        <p>Have work that lives in spreadsheets, texts and sticky notes? We build that into software too.</p>
+        <div class="platform-links">
+          <a href="/custom-software-development-glastonbury-ct" class="btn btn-outline">Custom software &#8594;</a>
+          <a href="/ai-automation-glastonbury-ct" class="btn btn-outline">AI automation &#8594;</a>
+        </div>
       </div>
     </div>
   </section>
@@ -676,6 +826,6 @@
     </a>
     <a href="book.html" class="mobile-cta-start">Start a project &rarr;</a>
   </div>
-  <script src="js/main.js?v=nj250"></script>
+  <script src="js/main.js?v=nj1262"></script>
 </body>
 </html>
