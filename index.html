@@ -59,13 +59,13 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Organization",
+        "@type": ["Organization", "ProfessionalService"],
         "@id": "https://nj-developments.com/#organization",
         "name": "NJ Developments",
         "url": "https://nj-developments.com/",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://nj-developments.com/images/og-image.jpg?v=2",
+          "url": "https://nj-developments.com/icon-512.png",
           "width": 512,
           "height": 512
         },
@@ -91,22 +91,36 @@
           "email": "jamiah@nj-developments.com",
           "availableLanguage": "English"
         },
+        "image": "https://nj-developments.com/images/og-image.jpg?v=2",
+        "priceRange": "$$",
+        "areaServed": [
+          { "@type": "City", "name": "Glastonbury, Connecticut" },
+          { "@type": "State", "name": "Connecticut" }
+        ],
         "sameAs": [
           "https://www.instagram.com/nj_developments_ct/",
           "https://www.google.com/maps?cid=4176444589450578166"
-        ]
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Digital Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website Development", "url": "https://nj-developments.com/web-design-glastonbury-ct", "description": "Professional websites for local service businesses that show up on Google and generate leads." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Software Development", "url": "https://nj-developments.com/custom-software-development-glastonbury-ct" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Workflow Automation", "url": "https://nj-developments.com/ai-automation-glastonbury-ct" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Voice Agent", "description": "Never miss a call. AI answers your phone 24/7, captures lead info, and texts you the details." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Review Automation", "description": "Automatically request Google reviews after every completed job. More reviews, more trust, more calls." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO & Google Optimization", "description": "Show up when people nearby search for what you do." } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lead Follow-Up", "description": "Automated text follow-ups so no lead slips through the cracks." } }
+          ]
+        }
       },
       {
         "@type": "WebSite",
         "@id": "https://nj-developments.com/#website",
         "url": "https://nj-developments.com/",
         "name": "NJ Developments",
-        "publisher": { "@id": "https://nj-developments.com/#organization" },
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": "https://nj-developments.com/?s={search_term_string}",
-          "query-input": "required name=search_term_string"
-        }
+        "publisher": { "@id": "https://nj-developments.com/#organization" }
       },
       {
         "@type": "WebPage",
@@ -120,35 +134,6 @@
           "@type": "BreadcrumbList",
           "itemListElement": [
             { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nj-developments.com/" }
-          ]
-        }
-      },
-      {
-        "@type": "ProfessionalService",
-        "@id": "https://nj-developments.com/#business",
-        "name": "NJ Developments",
-        "url": "https://nj-developments.com/",
-        "logo": "https://nj-developments.com/images/og-image.jpg?v=2",
-        "image": "https://nj-developments.com/images/og-image.jpg?v=2",
-        "telephone": "+1-860-815-8662",
-        "email": "jamiah@nj-developments.com",
-        "priceRange": "$$",
-        "areaServed": [
-          { "@type": "City", "name": "Glastonbury, Connecticut" },
-          { "@type": "State", "name": "Connecticut" },
-          { "@type": "Country", "name": "United States" }
-        ],
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Digital Services",
-          "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website Development", "description": "Professional websites for local service businesses that show up on Google and generate leads." } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Software Development", "url": "https://nj-developments.com/custom-software-development-glastonbury-ct" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Workflow Automation", "url": "https://nj-developments.com/ai-automation-glastonbury-ct" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Voice Agent", "description": "Never miss a call. AI answers your phone 24/7, captures lead info, and texts you the details." } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Review Automation", "description": "Automatically request Google reviews after every completed job. More reviews, more trust, more calls." } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SEO & Google Optimization", "description": "Show up when people nearby search for what you do." } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Lead Follow-Up", "description": "Automated text follow-ups so no lead slips through the cracks." } }
           ]
         }
       },
@@ -208,13 +193,13 @@
   <!-- Navbar -->
   <nav class="navbar" aria-label="Main navigation">
     <div class="container">
-      <a href="index.html" class="nav-logo"><img src="images/njdev-logo.svg" alt="NJ Developments" class="nav-logo-img" width="65" height="36"></a>
+      <a href="/" class="nav-logo"><img src="images/njdev-logo.svg" alt="NJ Developments" class="nav-logo-img" width="65" height="36"></a>
       <div class="nav-links">
-        <a href="index.html" class="active">Home</a>
-        <a href="services.html">Services</a>
-        <a href="portfolio.html">Portfolio</a>
-        <a href="about.html">About</a>
-        <a href="book.html" class="nav-cta">Start a project &#8594;</a>
+        <a href="/" class="active">Home</a>
+        <a href="/services">Services</a>
+        <a href="/portfolio">Portfolio</a>
+        <a href="/about">About</a>
+        <a href="/book" class="nav-cta">Start a project &#8594;</a>
       </div>
       <button class="hamburger" aria-label="Toggle navigation">
         <span></span>
@@ -231,9 +216,9 @@
     <div class="container hero-work-grid">
       <div class="hero-work-copy">
         <h1>Web design for <span class="accent">Glastonbury businesses.</span></h1>
-        <p class="hero-work-sub">Our website designers built the site for Katz Ace Hardware right here in Glastonbury. We also build <a href="/custom-software-development-glastonbury-ct"><u>custom software</u></a> and <a href="/ai-automation-glastonbury-ct"><u>AI automations</u></a> for businesses across Connecticut.</p>
+        <p class="hero-work-sub">Our <a href="/web-design-glastonbury-ct"><u>website designers</u></a> built the site for Katz Ace Hardware right here in Glastonbury. We also build <a href="/custom-software-development-glastonbury-ct"><u>custom software</u></a> and <a href="/ai-automation-glastonbury-ct"><u>AI automations</u></a> for businesses across Connecticut.</p>
         <div class="hero-buttons">
-          <a href="book.html" class="btn btn-glow">Start your project &#8594;</a>
+          <a href="/book" class="btn btn-glow">Start your project &#8594;</a>
           <a href="tel:8608158662" class="btn btn-outline btn-call"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 3.5c.6 0 1.1.4 1.3 1l.85 2.9a1.4 1.4 0 0 1-.38 1.4L7.1 10.1a12 12 0 0 0 5.8 5.8l1.3-1.28a1.4 1.4 0 0 1 1.4-.38l2.9.85c.6.18 1 .73 1 1.35v2.2c0 1-.82 1.8-1.83 1.72A15.7 15.7 0 0 1 4.28 5.33 1.8 1.8 0 0 1 6 3.5z"/></svg>Call 860-815-8662</a>
         </div>
         <p class="hero-work-note">Glastonbury, CT. Free strategy call.</p>
@@ -341,7 +326,7 @@
         </a>
       </div>
       <div class="section-more fade-in">
-        <a href="portfolio.html" class="btn btn-outline">See all our work &#8594;</a>
+        <a href="/portfolio" class="btn btn-outline">See all our work &#8594;</a>
       </div>
     </div>
   </section>
@@ -524,7 +509,7 @@
       </div>
 
       <div style="text-align:center;margin-top:48px;" class="fade-in">
-        <a href="services.html" class="btn btn-outline">View All Services &#8594;</a>
+        <a href="/services" class="btn btn-outline">View All Services &#8594;</a>
       </div>
     </div>
   </section>
@@ -618,7 +603,7 @@
     <div class="container fade-in">
       <h2>Stop losing leads. <span class="accent">Let's talk.</span></h2>
       <p>Tell us about your business and we'll show you exactly how to get more customers online.</p>
-      <a href="book.html" class="btn btn-glow">Start your project &#8594;</a>
+      <a href="/book" class="btn btn-glow">Start your project &#8594;</a>
     </div>
   </section>
 
@@ -629,7 +614,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="index.html" class="nav-logo"><img src="images/njdev-logo-light.svg" alt="NJ Developments" class="nav-logo-img" width="65" height="36" loading="lazy"></a>
+          <a href="/" class="nav-logo"><img src="images/njdev-logo-light.svg" alt="NJ Developments" class="nav-logo-img" width="65" height="36" loading="lazy"></a>
           <div class="footer-brand-text">
             <p>Websites, AI voice agents, and automated follow-up systems for local businesses in Connecticut.</p>
             <div class="footer-socials">
@@ -639,20 +624,20 @@
         </div>
         <div class="footer-links">
           <h4>Quick Links</h4>
-          <a href="index.html">Home</a>
-          <a href="services.html">Services</a>
-          <a href="portfolio.html">Portfolio</a>
-          <a href="about.html">About</a>
-          <a href="book.html">Contact</a>
-          <a href="blog.html">Blog</a>
+          <a href="/">Home</a>
+          <a href="/services">Services</a>
+          <a href="/portfolio">Portfolio</a>
+          <a href="/about">About</a>
+          <a href="/book">Contact</a>
+          <a href="/blog">Blog</a>
         </div>
         <div class="footer-links">
           <h4>Services</h4>
-          <a href="services.html">Business Websites</a>
-          <a href="services.html">AI Voice Agent</a>
-          <a href="services.html">SEO &amp; Google</a>
-          <a href="services.html">Review Automation</a>
-          <a href="services.html">Lead Follow-Up</a>
+          <a href="/web-design-glastonbury-ct">Business Websites</a>
+          <a href="/services">AI Voice Agent</a>
+          <a href="/services">SEO &amp; Google</a>
+          <a href="/services">Review Automation</a>
+          <a href="/services">Lead Follow-Up</a>
         </div>
         <div class="footer-contact">
           <h4>Contact Us</h4>
@@ -663,7 +648,7 @@
         </div>
       </div>
       <div class="footer-bar">
-        &copy; 2026 NJ Developments LLC. All rights reserved. <span style="margin:0 8px;opacity:0.5;">|</span> <a href="privacy.html">Privacy Policy</a> <span style="margin:0 8px;opacity:0.5;">|</span> <a href="terms.html">Terms of Service</a>
+        &copy; 2026 NJ Developments LLC. All rights reserved. <span style="margin:0 8px;opacity:0.5;">|</span> <a href="/privacy">Privacy Policy</a> <span style="margin:0 8px;opacity:0.5;">|</span> <a href="/terms">Terms of Service</a>
       </div>
     </div>
   </footer>
@@ -674,8 +659,8 @@
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.38 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.29 6.29l.97-.97a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
       Call Us
     </a>
-    <a href="book.html" class="mobile-cta-start">Start a project &rarr;</a>
+    <a href="/book" class="mobile-cta-start">Start a project &rarr;</a>
   </div>
-  <script src="js/main.js?v=nj250"></script>
+  <script src="js/main.js?v=nj250-links"></script>
 </body>
 </html>

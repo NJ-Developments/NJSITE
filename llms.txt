@@ -31,6 +31,7 @@ NJ Developments LLC builds fast, conversion-focused websites and layers AI autom
 
 - [Home](https://nj-developments.com/): Overview and primary CTAs.
 - [Services](https://nj-developments.com/services): Full service catalog with descriptions.
+- [Web design in Glastonbury](https://nj-developments.com/web-design-glastonbury-ct): Mobile websites for local shops and service businesses, including Katz Ace Hardware.
 - [AI automation in Glastonbury](https://nj-developments.com/ai-automation-glastonbury-ct): Call intake, lead follow-up, and review requests.
 - [Custom software in Glastonbury](https://nj-developments.com/custom-software-development-glastonbury-ct): Portals, internal tools, and Connecticut membership platform work.
 - [Portfolio](https://nj-developments.com/portfolio): Past client work.
