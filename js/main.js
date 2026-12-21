@@ -209,11 +209,10 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- Active nav link ---
-  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.nav-links a:not(.nav-cta)').forEach(link => {
-    const href = link.getAttribute('href');
-    if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+    if (link.pathname === window.location.pathname) {
       link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
     }
   });
 
